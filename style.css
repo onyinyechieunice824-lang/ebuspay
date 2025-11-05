@@ -1,0 +1,45 @@
+/* ===== GLOBAL ===== */
+body { margin:0; font-family:'Segoe UI', sans-serif; background:#f5f6fa; color:#333; }
+a { text-decoration:none; color:#3498db; }
+button { cursor:pointer; }
+
+/* ===== NAVBAR ===== */
+.navbar { background:#2c3e50; color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 30px; }
+.navbar .logo { font-size:24px; font-weight:bold; }
+.nav-links { display:flex; align-items:center; gap:15px; font-size:16px; }
+.nav-links .user-info { display:flex; align-items:center; gap:10px; }
+.nav-links .user-info img { width:35px; height:35px; border-radius:50%; object-fit:cover; }
+.btn-secondary { background:#e74c3c; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer; }
+
+/* ===== AUTH & DASHBOARD ===== */
+.auth-container, .dashboard-container { max-width:900px; margin:30px auto; padding:20px; }
+.auth-card, .card { background:white; border-radius:10px; padding:25px; box-shadow:0 4px 12px rgba(0,0,0,0.1); margin-bottom:20px; }
+input, button { font-size:16px; padding:10px; border-radius:5px; }
+form input { width:100%; margin-bottom:15px; border:1px solid #ccc; padding:10px; }
+.btn-primary { background:#3498db; color:white; border:none; padding:10px 15px; border-radius:5px; transition:0.3s; }
+.btn-primary:hover { background:#2980b9; }
+
+/* ===== BALANCE & TRANSACTIONS ===== */
+.balance-card { display:flex; justify-content:space-between; align-items:center; background:#3498db; color:white; padding:20px; border-radius:10px; margin-bottom:30px; }
+.btn-deposit { background:white; color:#3498db; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; font-weight:bold; }
+.transaction-item { display:flex; justify-content:space-between; padding:10px 15px; background:#ecf0f1; border-radius:8px; margin-bottom:10px; }
+
+/* ===== MODAL ===== */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000; }
+.modal.active { display:flex; }
+.modal-content { background:white; padding:25px; border-radius:10px; width:90%; max-width:400px; position:relative; text-align:center; }
+.close-btn { position:absolute; top:10px; right:10px; background:none; border:none; font-size:20px; cursor:pointer; }
+
+/* ===== NEWS ===== */
+#newsList, #adminNewsList { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.news-card { background:white; border-radius:10px; padding:15px; box-shadow:0 2px 8px rgba(0,0,0,0.08); display:flex; flex-direction:column; transition:transform 0.2s; }
+.news-card:hover { transform:translateY(-5px); }
+.news-card img { width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+.news-card h3 { margin:10px 0; font-size:18px; }
+.news-card small { color:gray; margin-top:auto; }
+.news-content { max-height:60px; overflow:hidden; transition:max-height 0.4s ease, padding 0.4s ease; }
+.news-content.expanded { max-height:300px; overflow-y:auto; padding-bottom:10px; }
+.read-more { margin-top:8px; font-weight:bold; color:#3498db; cursor:pointer; align-self:flex-start; }
+.news-content.expanded::-webkit-scrollbar { width:6px; }
+.news-content.expanded::-webkit-scrollbar-thumb { background:#3498db; border-radius:3px; }
+

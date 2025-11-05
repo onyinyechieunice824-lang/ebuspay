@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EbusPay - Secure Payment Platform</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">EbusPay</div>
+  <div class="nav-links" id="auth-section"></div>
+</nav>
+
+<!-- Auth Container -->
+<div class="auth-container" id="authContainer">
+  <!-- Login Form -->
+  <div class="auth-card" id="loginCard">
+    <h2>Welcome Back</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+    <p>Don't have an account? <a href="#" id="showSignup">Sign Up</a></p>
+  </div>
+
+  <!-- Signup Form -->
+  <div class="auth-card" id="signupCard" style="display:none;">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+      <input type="text" id="signupName" placeholder="Full Name" required>
+      <input type="email" id="signupEmail" placeholder="Email" required>
+      <input type="password" id="signupPassword" placeholder="Password" required>
+      <button type="submit" class="btn-primary">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div class="dashboard" id="dashboard">
+  <div class="dashboard-container">
+    <div class="welcome-section">
+      <h1>Welcome, <span id="userName"></span>!</h1>
+      <p id="userEmail"></p>
+    </div>
+
+    <div class="balance-card">
+      <div>
+        <p>Available Balance</p>
+        <h2>₦<span id="balanceAmount">0.00</span></h2>
+      </div>
+      <button class="btn-deposit" id="depositBtn">Deposit Money</button>
+    </div>
+
+    <div class="transactions-section">
+      <h3>Recent Transactions</h3>
+      <div id="transactionsList"><p class="no-transactions">No transactions yet</p></div>
+    </div>
+
+    <!-- Public News -->
+    <section id="news-section">
+      <h2>📰 Latest News</h2>
+      <div id="newsList"><p style="text-align:center;">Loading latest news...</p></div>
+    </section>
+
+    <!-- Admin News Edit (Only for Admin) -->
+    <section id="admin-news-section" style="margin-top:30px; display:none;">
+      <h2>Admin - Edit News</h2>
+      <div id="adminNewsList"><p>Loading admin news...</p></div>
+    </section>
+  </div>
+</div>
+
+<!-- Deposit Modal -->
+<div class="modal" id="depositModal">
+  <div class="modal-content">
+    <button class="close-btn" id="closeModal">&times;</button>
+    <h3>Deposit Money</h3>
+    <form id="depositForm">
+      <input type="number" id="depositAmount" placeholder="Amount (₦)" required min="100">
+      <button type="submit" class="btn-primary">Continue to Payment</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
